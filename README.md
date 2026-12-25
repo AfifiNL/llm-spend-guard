@@ -58,6 +58,8 @@ the limit holds costs some headroom; the larger `max_output_tokens`, the more.
 
 Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/). No database setup: without
 `SPEND_GUARD_DATABASE_URL`, a pip-packaged PostgreSQL 16 is started in a temporary directory.
+That package has no builds for Python 3.13 or newer, so `.python-version` pins 3.12 for work in
+this repository; uv downloads it when it is missing.
 With your own database, PostgreSQL 14 or newer; the demo and the probe then work in a scratch
 schema that they drop afterwards, so they never touch real budgets, prices or ledger rows.
 
@@ -72,7 +74,7 @@ With your own PostgreSQL:
 ```bash
 export SPEND_GUARD_DATABASE_URL=postgresql://user@localhost:5432/spend
 uv run llm-spend-guard price-add my-model --input 0.75 --output 3.75 \
-    --checked-at 2026-11-08T21:25Z --source "vendor pricing page"
+    --checked-at "$(date -u +%Y-%m-%dT%H:%MZ)" --source "vendor pricing page"
 uv run llm-spend-guard budget-set global 5.00
 uv run llm-spend-guard budget-set '*' 0.50        # default per tenant
 uv run llm-spend-guard budget-set team-a 2.00     # override for one tenant
